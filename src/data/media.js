@@ -1,7 +1,7 @@
 export const media = {
   'cut-colour': { w: 1086, h: 1448, s: [480, 760, 1086] },
-  'campus-desk': { w: 720, h: 480, s: [420, 720] },
-  'campus-notes': { w: 720, h: 480, s: [420, 720] },
+  'campus-shelves': { w: 720, h: 600, s: [420, 720] },
+  'desk-writing': { w: 540, h: 540, s: [420, 540] },
   'campus-library': { w: 720, h: 720, s: [420, 720] },
   'campus-block': { w: 720, h: 720, s: [420, 720] },
   'campus': { w: 720, h: 480, s: [420, 720] },

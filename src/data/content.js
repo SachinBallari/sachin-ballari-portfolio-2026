@@ -30,6 +30,9 @@ export const areas = [
   { label: 'Leadership', text: 'A college media team of about 25', icon: 'Members', tone: 'green', href: '#leadership' },
 ];
 
+// The card that pops up on the landing screen.
+export const studio = { title: 'Step inside my 3D portfolio', text: 'A cinematic studio you explore by scrolling.', action: 'Enter the studio', href: 'https://3d-portfolio-nine-ecru.vercel.app/' };
+
 export const socials = [
   { label: 'LinkedIn', handle: 'sachin-s-b', href: 'https://www.linkedin.com/in/sachin-s-b-0715a6252/' },
   { label: 'GitHub', handle: 'SachinBallari', href: 'https://github.com/SachinBallari' },
@@ -51,17 +54,18 @@ export const campus = [
   { id: 'campus', alt: 'Sachin writing in a notebook at a shared desk, a classmate beside him' },
   { id: 'campus-library', alt: 'Students choosing books from a shelf in the college library' },
   { id: 'campus-block', alt: 'Three students with backpacks in front of the central library and computing block' },
-  { id: 'campus-notes', alt: 'Close view of a hand holding a pen over a notebook' },
+  { id: 'campus-shelves', alt: 'Sachin in the college library with his camera, shelves of bound journals behind him' },
 ];
 
 export const story = [
   { id: 'd-desk', pos: '42% 50%', when: '2020', title: 'Drawing and video', text: 'I took up portrait drawing in the lockdown, and started making videos for YouTube.', alt: 'A portrait drawing in progress, pencils beside it' },
   { id: 'ph-tripod', pos: '30% 40%', when: '2022', title: 'Work for real businesses', text: 'Photographs, reels and social content for local brands. People either respond to a picture or they don’t.', alt: 'A photographer in a blue jacket working with a camera on a tripod' },
-  { id: 'campus-desk', pos: '62% 50%', when: '2023', title: 'Electronics engineering', text: 'A different habit: trace the signal, find where it breaks, fix that. I joined the media team the same year.', alt: 'Sachin leaning over a notebook, a laptop open behind him' },
+  { id: 'desk-writing', pos: '72% 40%', when: '2023', title: 'Electronics engineering', text: 'A different habit: trace the signal, find where it breaks, fix that. I joined the media team the same year.', alt: 'Sachin writing in a notebook at a classroom desk' },
   { id: 'work-tagx', pos: '50% 50%', when: '2025', title: 'Product design', text: 'Where both habits meet. I enjoy turning a complex problem into a simple interface.', alt: 'Three screens from the TAGX app' },
 ];
 
 // `path` is the signal path: each step is a stage, `via` names what passes to the next one.
+// `scene` picks the small animation in SignalDemo; `ms` is how long that step plays.
 export const engineering = [
   {
     id: 'smart-camera',
@@ -77,10 +81,10 @@ export const engineering = [
     hardware: 'Raspberry Pi 4, Pi Camera',
     software: 'Python, YOLOv8, OpenCV, PyTorch, Telegram Bot API',
     path: [
-      { nodes: [{ i: 'camera', t: 'Pi Camera', s: 'Live video' }], via: 'frames' },
-      { nodes: [{ i: 'image', t: 'OpenCV', s: 'Reads each frame' }], via: 'image' },
-      { nodes: [{ i: 'brain', t: 'YOLOv8 on Raspberry Pi 4', s: 'Detects suspicious activity' }], via: 'detection' },
-      { nodes: [{ i: 'send', t: 'Telegram bot', s: 'Sends the alert to a phone' }] },
+      { nodes: [{ scene: 'camera', logo: 'Raspberry Pi', ms: 2400, t: 'Pi Camera', s: 'Records live video' }], via: 'frames' },
+      { nodes: [{ scene: 'opencv', logo: 'OpenCV', ms: 1900, t: 'OpenCV', s: 'Reads each frame' }], via: 'image' },
+      { nodes: [{ scene: 'yolo', logo: 'YOLOv8', ms: 2100, t: 'YOLOv8', s: 'Detects suspicious activity on the Raspberry Pi 4' }], via: 'detection' },
+      { nodes: [{ scene: 'telegram', logo: 'Telegram', ms: 2200, t: 'Telegram bot', s: 'Sends the alert to a phone' }] },
     ],
   },
   {
@@ -96,9 +100,9 @@ export const engineering = [
     hardware: 'Raspberry Pi, ultrasonic and time-of-flight sensors, GPS, motion sensors, audio and vibration feedback',
     software: 'Python',
     path: [
-      { nodes: [{ i: 'radar', t: 'Ultrasonic' }, { i: 'timer', t: 'Time of flight' }, { i: 'location', t: 'GPS' }, { i: 'activity', t: 'Motion' }], via: 'distance, position, movement' },
-      { nodes: [{ i: 'chip', t: 'Raspberry Pi', s: 'Python reads the sensors and decides' }], via: 'warning' },
-      { nodes: [{ i: 'volume', t: 'Audio' }, { i: 'vibrate', t: 'Vibration' }] },
+      { nodes: [{ scene: 'ultrasonic', ms: 1300, t: 'Ultrasonic', s: 'Detects an obstacle' }, { scene: 'tof', ms: 1200, t: 'Time of flight', s: 'Measures the distance' }, { scene: 'gps', ms: 1200, t: 'GPS', s: 'Finds the location' }, { scene: 'motion', ms: 1200, t: 'Motion', s: 'Senses movement' }], via: 'distance, position, movement' },
+      { nodes: [{ scene: 'pi', logo: 'Raspberry Pi', ms: 1600, t: 'Raspberry Pi', s: 'Python reads the sensors and decides' }], via: 'warning' },
+      { nodes: [{ scene: 'audio', ms: 2000, t: 'Audio', s: 'Speaks a warning' }, { scene: 'vibration', ms: 1600, t: 'Vibration', s: 'Shakes the handle' }] },
     ],
   },
 ];
