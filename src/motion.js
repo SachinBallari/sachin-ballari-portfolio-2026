@@ -11,7 +11,8 @@ export function initMotion() {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const below = (el) => el.getBoundingClientRect().top > window.innerHeight;
 
-    // Signal paths: the wire draws along once and each stage switches on as it is reached.
+    // Signal paths: the wire draws along once and each stage's icon appears as it is
+    // reached. The labels are never hidden.
     const across = window.matchMedia('(min-width: 66rem)').matches;
     gsap.utils.toArray('.project .path').forEach((path) => {
       if (!below(path)) return;
@@ -19,7 +20,7 @@ export function initMotion() {
       path.querySelectorAll('li').forEach((li, i) => {
         const at = i * 0.35;
         tl.from(li.querySelector('.path__wire'), { clipPath: across ? 'inset(-20px 100% -20px 0)' : 'inset(0 -20px 100% -20px)', duration: 0.4, ease: 'none' }, at);
-        tl.from(li.querySelector('.path__nodes'), { opacity: 0.12, duration: 0.3, ease: expressive }, at + 0.05);
+        tl.from(li.querySelectorAll('.path__node svg'), { opacity: 0, duration: 0.3, ease: expressive, stagger: 0.06 }, at + 0.05);
       });
     });
 
