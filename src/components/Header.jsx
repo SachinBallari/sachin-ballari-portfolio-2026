@@ -1,26 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Close, Menu } from '@carbon/icons-react';
-import { nav } from '../data/content';
+import { profile, sections } from '../data/content';
+import Icon from './Icon';
 
-// Which nav item each page section belongs to; sections without one leave the bar quiet.
-const owner = { academics: 'academics', 'eng-h': 'academics', design: 'design', creative: 'creative', sketchbook: 'creative', leadership: 'leadership', about: 'about', contact: 'contact' };
-
-export default function Header() {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('');
-  const listRef = useRef(null);
-  const markRef = useRef(null);
-  const buttonRef = useRef(null);
-
-  // The active section is the last one whose top has passed the upper third of the window.
+// The section in view is the last one whose top has passed the upper third of the window.
+function useActiveSection() {
+  const [active, setActive] = useState('top');
   useEffect(() => {
     let frame = 0;
     const read = () => {
       frame = 0;
       const line = window.innerHeight / 3;
-      let current = '';
-      for (const el of document.querySelectorAll('#main > section')) {
-        if (el.getBoundingClientRect().top <= line) current = owner[el.id] ?? owner[el.getAttribute('aria-labelledby')] ?? '';
+      let current = 'top';
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= line) current = s.under ?? s.id;
       }
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
       setActive(current);
@@ -31,47 +24,30 @@ export default function Header() {
     window.addEventListener('resize', queue);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', queue); window.removeEventListener('resize', queue); };
   }, []);
+  return active;
+}
 
-  useEffect(() => {
-    const place = () => {
-      const link = listRef.current?.querySelector('[aria-current]');
-      const mark = markRef.current;
-      if (!mark) return;
-      mark.style.opacity = link ? 1 : 0;
-      if (link) mark.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth})`;
-    };
-    place();
-    window.addEventListener('resize', place);
-    document.fonts?.ready.then(place);
-    return () => window.removeEventListener('resize', place);
-  }, [active]);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); buttonRef.current?.focus(); } };
-    const wide = window.matchMedia('(min-width: 66rem)');
-    const onWide = () => wide.matches && setOpen(false);
-    document.addEventListener('keydown', onKey);
-    wide.addEventListener('change', onWide);
-    return () => { document.removeEventListener('keydown', onKey); wide.removeEventListener('change', onWide); };
-  }, [open]);
-
+export default function Header() {
+  const active = useActiveSection();
+  const menu = useRef(null);
+  const current = (id) => (active === id ? 'true' : undefined);
   return (
-    <header className="header">
-      <a className="header__name" href="#top" onClick={() => setOpen(false)}>Sachin Ballari.</a>
-      <button ref={buttonRef} type="button" className="header__menu" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
-        {open ? <Close size={20} /> : <Menu size={20} />}
-      </button>
-      <nav id="site-nav" className={`header__nav${open ? ' is-open' : ''}`} aria-label="Main" ref={listRef}>
-        {nav.map((n) => (
-          <a key={n.label} href={n.href} onClick={() => setOpen(false)}
-            {...(n.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-            aria-current={n.href === `#${active}` ? 'true' : undefined}>
-            {n.label}
-          </a>
-        ))}
-        <span className="header__mark" ref={markRef} aria-hidden="true" />
-      </nav>
-    </header>
+    <>
+      <header className="top">
+        <div className="top__in">
+          <a href="#top" className="top__name">{profile.name}</a>
+          <nav aria-label="Main"><ul>{sections.filter((s) => s.nav).map((s) => <li key={s.id}><a href={`#${s.id}`} aria-current={current(s.id)}>{s.nav}</a></li>)}</ul></nav>
+          <a className="btn top__resume" href={profile.resume} target="_blank" rel="noreferrer">Resume</a>
+          <button type="button" className="btn btn--soft top__menu" onClick={() => menu.current.showModal()}>Menu</button>
+        </div>
+      </header>
+      <dialog className="menu" ref={menu} aria-label="Menu" onClick={(e) => e.target === menu.current && menu.current.close()}>
+        <div className="menu__in">
+          <div className="menu__top"><span>{profile.name}</span><button type="button" className="round" aria-label="Close menu" onClick={() => menu.current.close()}><Icon name="X" /></button></div>
+          <nav aria-label="All sections"><ul>{sections.filter((s) => s.id !== 'top').map((s) => <li key={s.id}><a href={`#${s.id}`} aria-current={current(s.id)} onClick={() => menu.current.close()}>{s.label}</a></li>)}</ul></nav>
+          <a className="btn" href={profile.resume} target="_blank" rel="noreferrer">View resume<Icon name="ExternalLink" size={18} /></a>
+        </div>
+      </dialog>
+    </>
   );
 }

@@ -7,14 +7,27 @@ export const profile = {
   location: 'Dharwad, Karnataka, India',
 };
 
-export const nav = [
-  { label: 'Academics', href: '#academics' },
-  { label: 'Design', href: '#design' },
-  { label: 'Creative', href: '#creative' },
-  { label: 'Leadership', href: '#leadership' },
-  { label: 'About', href: '#about' },
-  { label: 'Resume', href: profile.resume, external: true },
-  { label: 'Contact', href: '#contact' },
+// Every section, in page order. `nav` is its short name in the header; `under` highlights a parent instead.
+export const sections = [
+  { id: 'top', label: 'Home' },
+  { id: 'academics', label: 'Academics', nav: 'Academics' },
+  { id: 'engineering', label: 'Engineering projects', nav: 'Engineering' },
+  { id: 'skills', label: 'Skills and tools', nav: 'Skills' },
+  { id: 'design', label: 'Product design', nav: 'Design' },
+  { id: 'creative', label: 'Film and photography', nav: 'Creative' },
+  { id: 'sketchbook', label: 'Sketchbook', under: 'creative' },
+  { id: 'leadership', label: 'Leadership', nav: 'Leadership' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'about', label: 'About me', nav: 'About' },
+  { id: 'contact', label: 'Contact', nav: 'Contact' },
+];
+
+// The four kinds of work, listed under the introduction.
+export const areas = [
+  { label: 'Engineering', text: 'Raspberry Pi, sensors and computer vision', icon: 'Nodes', tone: 'purple', href: '#engineering' },
+  { label: 'Product design', text: 'Five case studies, from research to prototype', icon: 'Pens', tone: 'pink', href: '#design' },
+  { label: 'Film and photography', text: 'Freelance work since 2022', icon: 'Camera', tone: 'orange', href: '#creative' },
+  { label: 'Leadership', text: 'A college media team of about 25', icon: 'Members', tone: 'green', href: '#leadership' },
 ];
 
 export const socials = [
@@ -31,6 +44,7 @@ export const academics = [
   { term: 'College', detail: 'SDM College of Engineering and Technology', note: 'Dharwad, Karnataka' },
   { term: 'Working areas', detail: 'Embedded systems, IoT, computer vision, circuit design' },
   { term: 'Lab tools', detail: 'Proteus, Keil µVision, MATLAB, Xilinx, Cadence' },
+  { term: 'Before this', detail: 'Pre-University Course at JSS PU College, Dharwad', note: '2021 to 2023' },
 ];
 
 export const campus = [
@@ -65,7 +79,7 @@ export const engineering = [
     path: [
       { nodes: [{ i: 'camera', t: 'Pi Camera', s: 'Live video' }], via: 'frames' },
       { nodes: [{ i: 'image', t: 'OpenCV', s: 'Reads each frame' }], via: 'image' },
-      { nodes: [{ i: 'chip', t: 'YOLOv8 on Raspberry Pi 4', s: 'Detects suspicious activity' }], via: 'detection' },
+      { nodes: [{ i: 'brain', t: 'YOLOv8 on Raspberry Pi 4', s: 'Detects suspicious activity' }], via: 'detection' },
       { nodes: [{ i: 'send', t: 'Telegram bot', s: 'Sends the alert to a phone' }] },
     ],
   },
@@ -205,10 +219,10 @@ export const drawings = [
 ];
 
 export const leadership = [
-  { when: 'Before an event', what: 'I plan the photo and video coverage, split the work across the team, and agree with the organisers what they need and by when. The promotion starts here too.' },
-  { when: 'On the day', what: 'I direct photography and videography on the ground, make the creative calls, and move people when the schedule changes.' },
-  { when: 'After it', what: 'I run the editing workflow, schedule what gets posted, and keep the team to its deadlines.' },
-  { when: 'Between events', what: 'I coordinate workshops, mentor newer members and look after the college’s social media.' },
+  { when: 'Before an event', icon: 'Calendar', tone: 'blue', what: 'I plan the photo and video coverage, split the work across the team, and agree with the organisers what they need and by when. The promotion starts here too.' },
+  { when: 'On the day', icon: 'Camera', tone: 'orange', what: 'I direct photography and videography on the ground, make the creative calls, and move people when the schedule changes.' },
+  { when: 'After it', icon: 'Film', tone: 'purple', what: 'I run the editing workflow, schedule what gets posted, and keep the team to its deadlines.' },
+  { when: 'Between events', icon: 'Members', tone: 'green', what: 'I coordinate workshops, mentor newer members and look after the college’s social media.' },
 ];
 
 // Years are decimals (2025.58 = Aug 2025). Items with show: false are not rendered.
@@ -238,12 +252,12 @@ export const journey = [
 ];
 
 export const skills = [
-  { group: 'Engineering and embedded systems', tools: ['Raspberry Pi', '8051 microcontroller', 'Sensors', 'IoT', 'Circuit design', 'Proteus', 'Keil µVision', 'MATLAB', 'Xilinx', 'Cadence'], used: [['Navigation stick', '#navigation-stick'], ['Traffic light simulator', '#traffic-light'], ['Clap switch', '#clap-switch']] },
-  { group: 'Programming and development', tools: ['Python', 'C', 'Embedded C', 'Verilog HDL', 'VS Code', 'Git', 'GitHub'], used: [['Smart camera', '#smart-camera'], ['TAGX web platform', '#tagx-platform']] },
-  { group: 'AI and computer vision', tools: ['YOLOv8', 'OpenCV', 'PyTorch basics', 'Claude', 'Codex'], used: [['Smart camera', '#smart-camera']] },
-  { group: 'UI/UX and product design', tools: ['Figma', 'UX research', 'User flows', 'Wireframing', 'Prototyping', 'Interaction design', 'Design systems'], used: [['TAGX', '#design'], ['RBI redesign', '#design']] },
-  { group: 'Filmmaking and creative production', tools: ['Premiere Pro', 'Cinematography', 'Photography', 'Video editing', 'Graphic design', 'Drawing'], used: [['Films', '#films'], ['Photographs', '#photographs'], ['Sketchbook', '#sketchbook']] },
-  { group: 'Leadership and collaboration', tools: ['Team coordination', 'Event coverage', 'Creative planning', 'Task distribution', 'Mentoring'], used: [['SDMCET media team', '#leadership']] },
+  { group: 'Engineering and embedded systems', icon: 'Nodes', tone: 'purple', tools: ['Raspberry Pi', '8051 microcontroller', 'Sensors', 'IoT', 'Circuit design', 'Proteus', 'Keil µVision', 'MATLAB', 'Xilinx', 'Cadence'], used: [['Navigation stick', '#navigation-stick'], ['Traffic light simulator', '#traffic-light'], ['Clap switch', '#clap-switch']] },
+  { group: 'Programming and development', icon: 'Code', tone: 'blue', tools: ['Python', 'C', 'Embedded C', 'Verilog HDL', 'VS Code', 'Git', 'GitHub'], used: [['Smart camera', '#smart-camera'], ['TAGX web platform', '#tagx-platform']] },
+  { group: 'AI and computer vision', icon: 'Brain', tone: 'pink', tools: ['YOLOv8', 'OpenCV', 'PyTorch basics', 'Claude', 'Codex'], used: [['Smart camera', '#smart-camera']] },
+  { group: 'UI/UX and product design', icon: 'Pens', tone: 'orange', tools: ['Figma', 'UX research', 'User flows', 'Wireframing', 'Prototyping', 'Interaction design', 'Design systems'], used: [['TAGX', '#design'], ['RBI redesign', '#design']] },
+  { group: 'Filmmaking and creative production', icon: 'Film', tone: 'yellow', tools: ['Premiere Pro', 'Cinematography', 'Photography', 'Video editing', 'Graphic design', 'Drawing'], used: [['Films', '#films'], ['Photographs', '#photographs'], ['Sketchbook', '#sketchbook']] },
+  { group: 'Leadership and collaboration', icon: 'Members', tone: 'green', tools: ['Team coordination', 'Event coverage', 'Creative planning', 'Task distribution', 'Mentoring'], used: [['SDMCET media team', '#leadership']] },
 ];
 
 export const achievements = [

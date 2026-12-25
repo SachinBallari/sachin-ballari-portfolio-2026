@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App';
-import './styles/main.scss';
+import './styles/main.css';
 
 const root = document.getElementById('root');
 // The production build ships prerendered HTML; the dev server starts empty.

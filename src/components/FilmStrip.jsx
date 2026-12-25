@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, PlayFilledAlt } from '@carbon/icons-react';
+import Icon from './Icon';
 import { films } from '../data/content';
 
 function Film({ film, onOpen }) {
@@ -24,7 +24,7 @@ function Film({ film, onOpen }) {
       <button type="button" className="film__frame" onPointerEnter={enter} onPointerLeave={leave} onClick={() => { leave(); onOpen(); }} aria-label={`Play ${film.title}, ${film.note.toLowerCase()}, ${film.len}`}>
         <img src={`/media/film/${film.id}.webp`} width={film.w} height={film.h} alt="" loading="lazy" decoding="async" draggable="false" />
         <video ref={video} muted loop playsInline preload="none" aria-hidden="true" className={live ? 'is-live' : ''} />
-        <span className="film__play" aria-hidden="true"><PlayFilledAlt size={16} /></span>
+        <span className="film__play" aria-hidden="true"><Icon name="Play" size={18} /></span>
       </button>
       <p><b>{film.title}</b><span>{film.note}</span><time>{film.len}</time></p>
     </li>
@@ -73,11 +73,11 @@ export default function FilmStrip({ onOpen }) {
 
   return (
     <div className="films" id="films">
-      <div className="wrap films__head">
+      <div className="films__head">
         <h3>Films</h3>
         <div className="films__nav">
-          <button type="button" aria-label="Scroll films back" onClick={() => go(-1)}><ChevronLeft size={20} /></button>
-          <button type="button" aria-label="Scroll films forward" onClick={() => go(1)}><ChevronRight size={20} /></button>
+          <button type="button" className="round" aria-label="Scroll films back" onClick={() => go(-1)}><Icon name="ChevronLeft" /></button>
+          <button type="button" className="round" aria-label="Scroll films forward" onClick={() => go(1)}><Icon name="ChevronRight" /></button>
         </div>
       </div>
       <ul className="films__strip" ref={strip} tabIndex={0} aria-label="Films, scrolls sideways">

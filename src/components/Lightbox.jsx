@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ChevronLeft, ChevronRight, Close } from '@carbon/icons-react';
+import Icon from './Icon';
 import { media, src } from '../data/media';
 
 // One viewer for photographs, drawings and films. `items` is the set being browsed.
@@ -34,7 +34,7 @@ export default function Lightbox({ set, onMove, onClose }) {
         <>
           <div className="viewer__bar">
             <p>{set.label}<span>{set.index + 1} of {set.items.length}</span></p>
-            <button type="button" aria-label="Close" onClick={onClose}><Close size={20} /></button>
+            <button type="button" className="round" aria-label="Close" onClick={onClose}><Icon name="X" /></button>
           </div>
           <div className="viewer__stage">
             {item.len
@@ -45,8 +45,8 @@ export default function Lightbox({ set, onMove, onClose }) {
             <p aria-live="polite">{item.len ? `${item.title}. ${item.note}, ${item.len}` : item.alt}{item.cap && <span>{item.cap}</span>}</p>
             {many && (
               <div>
-                <button type="button" aria-label="Previous" onClick={() => step(-1)}><ChevronLeft size={20} /></button>
-                <button type="button" aria-label="Next" onClick={() => step(1)}><ChevronRight size={20} /></button>
+                <button type="button" className="round" aria-label="Previous" onClick={() => step(-1)}><Icon name="ChevronLeft" /></button>
+                <button type="button" className="round" aria-label="Next" onClick={() => step(1)}><Icon name="ChevronRight" /></button>
               </div>
             )}
           </div>

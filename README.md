@@ -1,6 +1,6 @@
 # Sachin Ballari, portfolio
 
-React and Vite, styled with IBM Carbon's tokens (`@carbon/styles`): grid breakpoints, spacing, type and motion. The production build prerenders the page to static HTML.
+React and Vite, styled in plain CSS with ChatGPT's published design values (`@openai/apps-sdk-ui`, MIT): greys, radii, type sizes, shadows, easing and icons. The production build prerenders the page to static HTML.
 
     npm install
     npm run dev      # local development
