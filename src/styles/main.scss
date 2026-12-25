@@ -34,11 +34,12 @@
   --line: var(--g20);
   --accent: var(--violet-strong);
   --focus: var(--violet-strong);
+  // cqw rather than vw, so a Windows scrollbar does not shift the columns
   // layout: Carbon 2x grid, 32px gutters, 16 / 8 / 4 columns
   --margin: #{$spacing-05};
   --gutter: #{$spacing-07};
   --page: 99rem;
-  --side: max(var(--margin), calc((100vw - var(--page)) / 2 + var(--margin)));
+  --side: max(var(--margin), calc((100cqw - var(--page)) / 2 + var(--margin)));
   --head: #{$spacing-09};
   --serif: 'IBM Plex Serif', Georgia, serif;
   --mono: 'IBM Plex Mono', Menlo, monospace;
@@ -49,6 +50,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: var(--head); -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; @include type-style('body-02'); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+#root { container-type: inline-size; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img, video { display: block; max-width: 100%; height: auto; }
@@ -73,7 +75,7 @@ h4 { @include type-style('heading-compact-02'); }
   .split > :last-child { grid-column: 10 / -1; padding-top: $spacing-04; }
 }
 
-.skip { position: fixed; z-index: 30; top: 0; left: 0; padding: $spacing-04 $spacing-05; background: var(--violet-strong); color: #fff; transform: translateY(-110%); }
+.skip { position: absolute; z-index: 30; top: 0; left: 0; padding: $spacing-04 $spacing-05; background: var(--violet-strong); color: #fff; transform: translateY(-110%); }
 .skip:focus { transform: none; }
 
 // Links and buttons ---------------------------------------------------------
@@ -159,7 +161,7 @@ h1 { font-weight: 300; font-size: clamp(3.75rem, 2rem + 9vw, 9.5rem); line-heigh
   .about figure { min-height: 100%; }
 }
 // The one vertical that everything hangs on: the portrait's left edge, column 10 of 16.
-:root { --cut: calc(var(--side) + (100vw - 2 * var(--side) + var(--gutter)) * 9 / 16); }
+:root { --cut: calc(var(--side) + (100cqw - 2 * var(--side) + var(--gutter)) * 9 / 16); }
 
 // Academics -----------------------------------------------------------------
 .trunk { display: none; }
@@ -348,7 +350,7 @@ figcaption { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; c
 }
 @include breakpoint(lg) {
   .lead { padding-block: $spacing-12; }
-  .lead__photo { margin: $spacing-10 0 0 calc(var(--side) + (100vw - 2 * var(--side) + var(--gutter)) * 3 / 16); }
+  .lead__photo { margin: $spacing-10 0 0 calc(var(--side) + (100cqw - 2 * var(--side) + var(--gutter)) * 3 / 16); }
   .lead__photo figcaption { padding-inline: 0; }
   .duties { grid-template-columns: repeat(4, 1fr); }
 }
@@ -376,7 +378,7 @@ figcaption { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; c
 .chart__track i { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(clamp(0, (var(--p) - var(--s)) / (var(--e) - var(--s)), 1)); }
 @include breakpoint(lg) {
   .journey { padding-block: $spacing-12; }
-  .chart { margin-top: $spacing-10; --l: calc((100vw - 2 * var(--side)) * 0.42); }
+  .chart { margin-top: $spacing-10; --l: calc((100cqw - 2 * var(--side)) * 0.42); }
   .chart__axis { margin-left: var(--l); }
   .chart__lines { left: calc(var(--side) + var(--l)); }
   .chart__group { display: grid; grid-template-columns: 7.5rem 1fr; border-top: 1px solid var(--line); padding-top: 0; }
@@ -421,7 +423,7 @@ figcaption { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; c
 .about__text p { margin-top: $spacing-05; max-width: 38rem; color: var(--g30); }
 .about__text .serif { color: #fff; margin-top: $spacing-06; margin-bottom: $spacing-07; }
 @include breakpoint(lg) {
-  .about { display: grid; grid-template-columns: calc(var(--side) + (100vw - 2 * var(--side) + var(--gutter)) * 6 / 16) 1fr; }
+  .about { display: grid; grid-template-columns: calc(var(--side) + (100cqw - 2 * var(--side) + var(--gutter)) * 6 / 16) 1fr; }
   .about figure { position: relative; min-height: 46rem; }
   .about img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 60%; }
   .about__text { align-self: center; padding: $spacing-11 var(--side) $spacing-11 $spacing-10; }
@@ -448,7 +450,7 @@ figcaption { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; c
 }
 
 // Viewer --------------------------------------------------------------------
-.viewer { --focus: #fff; position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--g100); color: var(--g10); }
+.viewer { --focus: #fff; position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--g100); color: var(--g10); }
 .viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: settle $duration-moderate-02 motion(entrance, productive); }
 .viewer::backdrop { background: var(--g100); }
 .viewer__bar, .viewer__foot { display: flex; justify-content: space-between; align-items: center; min-height: 3rem; padding-left: $spacing-05; }
