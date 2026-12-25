@@ -27,18 +27,31 @@ export const socials = [
 ];
 
 export const academics = [
-  { term: 'Degree', detail: 'B.E. in Electronics and Communication Engineering', note: 'Nov 2023 to Jun 2027, currently in the fourth year' },
-  { term: 'Institution', detail: 'SDM College of Engineering and Technology', note: 'Dharwad, Karnataka' },
+  { term: 'Degree', detail: 'B.E. in Electronics and Communication Engineering', note: 'Nov 2023 to Jun 2027' },
+  { term: 'College', detail: 'SDM College of Engineering and Technology', note: 'Dharwad, Karnataka' },
   { term: 'Working areas', detail: 'Embedded systems, IoT, computer vision, circuit design' },
-  { term: 'Lab and simulation tools', detail: 'Proteus, Keil µVision, MATLAB, Xilinx, Cadence' },
-  { term: 'Before this', detail: 'JSS PU College, Dharwad', note: 'Pre-University Course, Jun 2021 to Apr 2023' },
+  { term: 'Lab tools', detail: 'Proteus, Keil µVision, MATLAB, Xilinx, Cadence' },
+];
+
+export const campus = [
+  { id: 'campus', alt: 'Sachin writing in a notebook at a shared desk, a classmate beside him' },
+  { id: 'campus-library', alt: 'Students choosing books from a shelf in the college library' },
+  { id: 'campus-block', alt: 'Three students with backpacks in front of the central library and computing block' },
+  { id: 'campus-notes', alt: 'Close view of a hand holding a pen over a notebook' },
+];
+
+export const story = [
+  { id: 'd-desk', pos: '42% 50%', when: '2020', title: 'Drawing and video', text: 'I took up portrait drawing in the lockdown, and started making videos for YouTube.', alt: 'A portrait drawing in progress, pencils beside it' },
+  { id: 'ph-tripod', pos: '30% 40%', when: '2022', title: 'Work for real businesses', text: 'Photographs, reels and social content for local brands. People either respond to a picture or they don’t.', alt: 'A photographer in a blue jacket working with a camera on a tripod' },
+  { id: 'campus-desk', pos: '62% 50%', when: '2023', title: 'Electronics engineering', text: 'A different habit: trace the signal, find where it breaks, fix that. I joined the media team the same year.', alt: 'Sachin leaning over a notebook, a laptop open behind him' },
+  { id: 'work-tagx', pos: '50% 50%', when: '2025', title: 'Product design', text: 'Where both habits meet. I enjoy turning a complex problem into a simple interface.', alt: 'Three screens from the TAGX app' },
 ];
 
 // `path` is the signal path: each step is a stage, `via` names what passes to the next one.
 export const engineering = [
   {
     id: 'smart-camera',
-    title: 'AI-based smart camera for suspicious activity detection',
+    title: 'AI-based smart camera for suspicious activity detection', short: 'smart camera',
     date: 'Mar to Apr 2026',
     problem: 'A camera records everything and understands nothing, so someone still has to watch the feed. This one watches for suspicious activity itself and sends an alert when it sees it.',
     contribution: [
@@ -50,15 +63,15 @@ export const engineering = [
     hardware: 'Raspberry Pi 4, Pi Camera',
     software: 'Python, YOLOv8, OpenCV, PyTorch, Telegram Bot API',
     path: [
-      { nodes: [{ t: 'Pi Camera', s: 'Live video' }], via: 'frames' },
-      { nodes: [{ t: 'OpenCV', s: 'Reads each frame' }], via: 'image' },
-      { nodes: [{ t: 'YOLOv8 on Raspberry Pi 4', s: 'Detects suspicious activity' }], via: 'detection' },
-      { nodes: [{ t: 'Telegram bot', s: 'Sends the alert to a phone' }] },
+      { nodes: [{ i: 'camera', t: 'Pi Camera', s: 'Live video' }], via: 'frames' },
+      { nodes: [{ i: 'image', t: 'OpenCV', s: 'Reads each frame' }], via: 'image' },
+      { nodes: [{ i: 'chip', t: 'YOLOv8 on Raspberry Pi 4', s: 'Detects suspicious activity' }], via: 'detection' },
+      { nodes: [{ i: 'send', t: 'Telegram bot', s: 'Sends the alert to a phone' }] },
     ],
   },
   {
     id: 'navigation-stick',
-    title: 'Smart navigation stick for visually impaired people',
+    title: 'Smart navigation stick for visually impaired people', short: 'navigation stick',
     date: 'Aug to Dec 2025',
     problem: 'An ordinary cane only finds what it touches. This stick senses obstacles ahead of it and adds location, so its user can move more independently indoors and outdoors.',
     contribution: [
@@ -69,9 +82,9 @@ export const engineering = [
     hardware: 'Raspberry Pi, ultrasonic and time-of-flight sensors, GPS, motion sensors, audio and vibration feedback',
     software: 'Python',
     path: [
-      { nodes: [{ t: 'Ultrasonic' }, { t: 'Time of flight' }, { t: 'GPS' }, { t: 'Motion' }], via: 'distance, position, movement' },
-      { nodes: [{ t: 'Raspberry Pi', s: 'Python reads the sensors and decides' }], via: 'warning' },
-      { nodes: [{ t: 'Audio' }, { t: 'Vibration' }] },
+      { nodes: [{ i: 'radar', t: 'Ultrasonic' }, { i: 'timer', t: 'Time of flight' }, { i: 'location', t: 'GPS' }, { i: 'activity', t: 'Motion' }], via: 'distance, position, movement' },
+      { nodes: [{ i: 'chip', t: 'Raspberry Pi', s: 'Python reads the sensors and decides' }], via: 'warning' },
+      { nodes: [{ i: 'volume', t: 'Audio' }, { i: 'vibrate', t: 'Vibration' }] },
     ],
   },
 ];
@@ -85,9 +98,9 @@ export const engineeringMore = [
     stack: 'Next.js, TypeScript, PostgreSQL, Prisma',
     link: { label: 'Source on GitHub', href: 'https://github.com/SachinBallari/MJ_01' },
     path: [
-      { nodes: [{ t: 'Client' }, { t: 'Creator' }, { t: 'Admin' }], via: 'requests' },
-      { nodes: [{ t: 'Next.js application' }], via: 'transactions' },
-      { nodes: [{ t: 'PostgreSQL', s: 'Bookings and availability' }] },
+      { nodes: [{ i: 'user', t: 'Client' }, { i: 'camera', t: 'Creator' }, { i: 'settings', t: 'Admin' }], via: 'requests' },
+      { nodes: [{ i: 'app', t: 'Next.js application' }], via: 'transactions' },
+      { nodes: [{ i: 'db', t: 'PostgreSQL', s: 'Bookings and availability' }] },
     ],
   },
   {
@@ -97,9 +110,9 @@ export const engineeringMore = [
     summary: 'A traffic signal controller designed around the 8051 microcontroller, programmed in Embedded C and simulated in Proteus.',
     stack: '8051, Embedded C, Keil µVision, Proteus',
     path: [
-      { nodes: [{ t: 'Embedded C', s: 'Written in Keil µVision' }], via: 'program' },
-      { nodes: [{ t: '8051 microcontroller', s: 'Simulated in Proteus' }], via: 'port outputs' },
-      { nodes: [{ t: 'Red' }, { t: 'Amber' }, { t: 'Green' }] },
+      { nodes: [{ i: 'code', t: 'Embedded C', s: 'Written in Keil µVision' }], via: 'program' },
+      { nodes: [{ i: 'chip', t: '8051 microcontroller', s: 'Simulated in Proteus' }], via: 'port outputs' },
+      { nodes: [{ i: 'dot', t: 'Red' }, { i: 'dot', t: 'Amber' }, { i: 'dot', t: 'Green' }] },
     ],
   },
   {
@@ -109,9 +122,9 @@ export const engineeringMore = [
     summary: 'A sound-activated LED control circuit built from a microphone sensor, transistors and discrete components. No code involved.',
     stack: 'Analog electronics, transistors, circuit design',
     path: [
-      { nodes: [{ t: 'Microphone', s: 'Picks up the clap' }], via: 'small signal' },
-      { nodes: [{ t: 'Transistor stage' }], via: 'switched current' },
-      { nodes: [{ t: 'LED' }] },
+      { nodes: [{ i: 'mic', t: 'Microphone', s: 'Picks up the clap' }], via: 'small signal' },
+      { nodes: [{ i: 'chip', t: 'Transistor stage' }], via: 'switched current' },
+      { nodes: [{ i: 'idea', t: 'LED' }] },
     ],
   },
 ];

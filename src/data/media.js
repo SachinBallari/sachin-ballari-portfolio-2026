@@ -1,7 +1,10 @@
 export const media = {
-  'portrait-mono': { w: 1086, h: 1448, s: [480, 760, 1086] },
+  'cut-colour': { w: 1086, h: 1448, s: [480, 760, 1086] },
+  'campus-desk': { w: 720, h: 480, s: [420, 720] },
+  'campus-notes': { w: 720, h: 480, s: [420, 720] },
+  'campus-library': { w: 720, h: 720, s: [420, 720] },
+  'campus-block': { w: 720, h: 720, s: [420, 720] },
   'campus': { w: 720, h: 480, s: [420, 720] },
-  'portrait': { w: 1086, h: 1448, s: [480, 760, 1086] },
   'portrait-dark': { w: 854, h: 1280, s: [480, 854] },
   'portrait-outdoor': { w: 1280, h: 1280, s: [480, 900] },
   'ph-lens': { w: 1170, h: 1170, s: [480, 900] },

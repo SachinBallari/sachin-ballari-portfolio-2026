@@ -11,21 +11,15 @@ export function initMotion() {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     const below = (el) => el.getBoundingClientRect().top > window.innerHeight;
 
-    // The portrait's edge runs down through academics and into the first diagram.
-    gsap.utils.toArray('.trunk').forEach((el) => {
-      if (!below(el) && !el.classList.contains('trunk--in') && window.scrollY > 200) return;
-      gsap.fromTo(el, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 92%', end: 'bottom 60%', scrub: 0.3 } });
-    });
-
-    // Signal paths: the wire draws down once and each stage switches on as it is reached.
+    // Signal paths: the wire draws along once and each stage switches on as it is reached.
+    const across = window.matchMedia('(min-width: 66rem)').matches;
     gsap.utils.toArray('.project .path').forEach((path) => {
       if (!below(path)) return;
-      const nodes = path.querySelectorAll('li');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: path, start: 'top 75%', once: true } });
-      nodes.forEach((li, i) => {
-        tl.from(li.querySelector('.path__nodes'), { clipPath: 'inset(0 100% 0 0)', duration: 0.4, ease: expressive }, i * 0.32);
-        const via = li.querySelector('.path__via');
-        if (via) tl.from(via, { clipPath: 'inset(0 0 100% 0)', duration: 0.25, ease: 'none' }, i * 0.32 + 0.22);
+      const tl = gsap.timeline({ scrollTrigger: { trigger: path, start: 'top 78%', once: true } });
+      path.querySelectorAll('li').forEach((li, i) => {
+        const at = i * 0.35;
+        tl.from(li.querySelector('.path__wire'), { clipPath: across ? 'inset(-20px 100% -20px 0)' : 'inset(0 -20px 100% -20px)', duration: 0.4, ease: 'none' }, at);
+        tl.from(li.querySelector('.path__nodes'), { opacity: 0.12, duration: 0.3, ease: expressive }, at + 0.05);
       });
     });
 

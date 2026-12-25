@@ -13,53 +13,50 @@ import Picture, { ratio } from './components/Picture';
 const toolIcon = { 'Raspberry Pi': SiRaspberrypi, 'Keil µVision': SiArm, Python: SiPython, C: SiC, 'VS Code': TbBrandVscode, Git: SiGit, GitHub: SiGithub, OpenCV: SiOpencv, 'PyTorch basics': SiPytorch, Claude: SiClaude, Codex: TbBrandOpenai, Figma: SiFigma, 'Premiere Pro': TbBrandAdobePremiere };
 
 function Hero() {
+  // The name and the figure sit on separate planes and drift apart slightly with the pointer.
   const lean = (e) => {
     if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * -14).toFixed(1) + 'px');
-    e.currentTarget.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * -14).toFixed(1) + 'px');
+    e.currentTarget.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
   };
-  const rest = (e) => { e.currentTarget.style.setProperty('--mx', '0px'); e.currentTarget.style.setProperty('--my', '0px'); };
+  const rest = (e) => e.currentTarget.style.setProperty('--mx', 0);
+  const sizes = '(min-width: 66rem) 50vw, 100vw';
   return (
-    <section className="hero" id="top" aria-labelledby="name">
-      <div className="hero__text">
-        <h1 id="name"><span className="mask"><span>Sachin</span></span> <span className="mask"><span>Ballari.</span></span></h1>
-        <div className="hero__rest">
-          <p className="hero__role">Electronics &amp; Communication Engineering</p>
-          <p className="hero__also">Product Design · Filmmaking · Creative Leadership</p>
-          <p className="hero__intro">I build embedded and computer-vision projects, design digital products, and make films and photographs. Engineering shapes how I solve a problem. Design and storytelling shape how people meet the result.</p>
-          <div className="hero__cta">
-            <a className="btn btn--primary" href="#academics"><span>Explore my work</span><ArrowDown size={16} /></a>
-            <a className="btn btn--ghost" href={c.profile.resume} target="_blank" rel="noreferrer"><span>View resume</span><Launch size={16} /></a>
-          </div>
-        </div>
-        <dl className="hero__facts">
-          <div><dt>College</dt><dd>SDMCET, Dharwad</dd></div>
-          <div><dt>Graduating</dt><dd>2027</dd></div>
-        </dl>
+    <section className="hero" id="top" aria-labelledby="name" onPointerMove={lean} onPointerLeave={rest}>
+      <h1 id="name"><span className="mask"><span>Sachin</span></span> <span className="mask"><span>Ballari.</span></span></h1>
+      <div className="hero__figure">
+        <Picture id="cut-colour" alt="Sachin Ballari in a black shirt, wearing his college lanyard" sizes={sizes} eager />
       </div>
-      <div className="hero__photo" onPointerMove={lean} onPointerLeave={rest}>
-        <Picture id="portrait-mono" alt="Sachin Ballari in a black shirt, wearing his college lanyard" sizes="(min-width: 66rem) 45vw, 100vw" eager className="hero__mono" />
-        <Picture id="portrait" alt="" aria-hidden="true" sizes="(min-width: 66rem) 45vw, 100vw" className="hero__colour" />
+      <div className="hero__left">
+        <p className="hero__role">Electronics &amp; Communication Engineering</p>
+        <p className="hero__also">Product Design · Filmmaking · Creative Leadership</p>
+        <p className="hero__fact">SDMCET, Dharwad<br />Graduating in 2027</p>
+      </div>
+      <div className="hero__right">
+        <p>I build embedded and computer-vision projects, design digital products, and make films and photographs.</p>
+        <div className="hero__cta">
+          <a className="btn btn--light" href="#academics"><span>Explore my work</span><ArrowDown size={16} /></a>
+          <a className="btn btn--line" href={c.profile.resume} target="_blank" rel="noreferrer"><span>View resume</span><Launch size={16} /></a>
+        </div>
       </div>
     </section>
   );
 }
 
-function Academics() {
+function Academics({ open }) {
   return (
     <section className="academics" id="academics" aria-labelledby="academics-h">
-      <div className="academics__lead">
+      <div className="wrap">
         <h2 id="academics-h">Academics and engineering</h2>
-        <p>I’m in my fourth year of Electronics and Communication Engineering. My engineering background shapes how I approach systems, technology and digital products: work out what each part has to do, then make the parts work together.</p>
-        <figure><Picture id="campus" alt="Sachin writing in a notebook at a shared desk, a classmate beside him" sizes="(min-width: 66rem) 26vw, 100vw" /><figcaption>A frame from my reel, Life of an average engineer</figcaption></figure>
+        <p className="academics__say">I’m in my fourth year of Electronics and Communication Engineering. It taught me to work out what each part has to do, then make the parts work together.</p>
+        <Justified rows={[c.campus]} label="On campus" open={open} className="row--campus" />
+        <p className="academics__cap">On campus at SDMCET. Frames from my own short films.</p>
+        <dl className="facts">
+          {c.academics.map((f) => (
+            <div key={f.term}><dt>{f.term}</dt><dd>{f.detail}{f.note && <span>{f.note}</span>}</dd></div>
+          ))}
+        </dl>
       </div>
-      <span className="trunk" aria-hidden="true" />
-      <dl className="facts">
-        {c.academics.map((f) => (
-          <div key={f.term}><dt>{f.term}</dt><dd>{f.detail}{f.note && <span>{f.note}</span>}</dd></div>
-        ))}
-      </dl>
     </section>
   );
 }
@@ -67,38 +64,45 @@ function Academics() {
 function Engineering() {
   return (
     <section className="eng" aria-labelledby="eng-h">
-      <h2 id="eng-h" className="eng__h">Engineering projects</h2>
-      <span className="trunk trunk--in" aria-hidden="true" />
-      {c.engineering.map((p) => (
-        <article className="project" key={p.id} id={p.id}>
-          <div className="project__text">
-            <h3>{p.title}</h3>
-            <p className="project__date">{p.date}</p>
-            <p className="project__problem">{p.problem}</p>
-            <h4>What I did</h4>
-            <ul>{p.contribution.map((t) => <li key={t}>{t}</li>)}</ul>
-            <dl className="project__spec">
-              <div><dt>Hardware</dt><dd>{p.hardware}</dd></div>
-              <div><dt>Software</dt><dd>{p.software}</dd></div>
-            </dl>
-          </div>
-          <SignalPath path={p.path} label={`How the ${p.title.toLowerCase()} works`} />
-        </article>
-      ))}
-      <div className="more">
-        {c.engineeringMore.map((p) => (
-          <details key={p.id} id={p.id}>
-            <summary><span className="more__title">{p.title}</span><span className="more__kind">{p.kind}</span><i aria-hidden="true" /></summary>
-            <div className="more__body">
-              <div>
-                <p>{p.summary}</p>
-                <dl className="project__spec"><div><dt>Built with</dt><dd>{p.stack}</dd></div></dl>
-                {p.link && <a className="link" href={p.link.href} target="_blank" rel="noreferrer">{p.link.label}<Launch size={16} /></a>}
-              </div>
-              <SignalPath path={p.path} label={`How the ${p.title} works`} />
+      <div className="wrap">
+        <h2 id="eng-h">Engineering projects</h2>
+        {c.engineering.map((p) => (
+          <article className="project" key={p.id} id={p.id}>
+            <div className="project__head">
+              <h3>{p.title}</h3>
+              <p>{p.problem}</p>
             </div>
-          </details>
+            <SignalPath path={p.path} label={`How the ${p.short} works`} />
+            <div className="project__foot">
+              <dl className="project__spec">
+                <div><dt>When</dt><dd>{p.date}</dd></div>
+                <div><dt>Hardware</dt><dd>{p.hardware}</dd></div>
+                <div><dt>Software</dt><dd>{p.software}</dd></div>
+              </dl>
+              <div>
+                <h4>What I did</h4>
+                <ul>{p.contribution.map((t) => <li key={t}>{t}</li>)}</ul>
+              </div>
+            </div>
+          </article>
         ))}
+        <div className="more">
+          {c.engineeringMore.map((p) => (
+            <details key={p.id} id={p.id}>
+              <summary><span className="more__title">{p.title}</span><span className="more__kind">{p.kind}</span><i aria-hidden="true" /></summary>
+              <div className="more__body">
+                <div className="project__head">
+                  <p>{p.summary}</p>
+                  <div>
+                    <dl className="project__spec"><div><dt>Built with</dt><dd>{p.stack}</dd></div></dl>
+                    {p.link && <a className="link" href={p.link.href} target="_blank" rel="noreferrer">{p.link.label}<Launch size={16} /></a>}
+                  </div>
+                </div>
+                <SignalPath path={p.path} label={`How the ${p.title} works`} />
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -275,14 +279,25 @@ function Achievements() {
 function About() {
   return (
     <section className="about" id="about" aria-labelledby="about-h">
-      <figure className="reveal"><Picture id="portrait-dark" alt="Sachin looking up out of shadow, with face paint on one cheek" sizes="(min-width: 66rem) 40vw, 100vw" /></figure>
-      <div className="about__text">
-        <h2 id="about-h">About me</h2>
-        <p className="serif">I started by making photographs, videos and social content for real businesses. That taught me how people actually respond to visual communication.</p>
-        <p>Then came the degree. Electronics gave me a different habit: trace the signal, find where it breaks, fix that. I bring both habits to product design, where I enjoy turning complex problems into simple interfaces.</p>
-        <p>Leading the media team added the part you can’t practise alone, which is getting a group of people to finish something together, on time.</p>
-        <p>I live in Dharwad. I like working where technology meets visual creativity, and I would rather show you a working thing than describe one.</p>
+      <div className="about__top">
+        <figure className="reveal"><Picture id="portrait-dark" alt="Sachin looking up out of shadow, with face paint on one cheek" sizes="(min-width: 66rem) 45vw, 100vw" /></figure>
+        <div className="about__text">
+          <h2 id="about-h">About me</h2>
+          <p className="serif">I started by making photographs, videos and social content for real businesses. That taught me how people actually respond to visual communication.</p>
+          <p>Leading the media team added the part you can’t practise alone, which is getting a group of people to finish something together, on time.</p>
+          <p>I live in Dharwad. I like working where technology meets visual creativity, and I would rather show you a working thing than describe one.</p>
+        </div>
       </div>
+      <ol className="wrap story">
+        {c.story.map((s) => (
+          <li key={s.when}>
+            <div className="story__pic"><Picture id={s.id} alt={s.alt} sizes="(min-width: 66rem) 23vw, (min-width: 42rem) 46vw, 100vw" style={{ objectPosition: s.pos }} /></div>
+            <p className="story__when">{s.when}</p>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -341,7 +356,7 @@ export default function App() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Academics />
+        <Academics open={open} />
         <Engineering />
         <Design />
         <Creative open={open} />
